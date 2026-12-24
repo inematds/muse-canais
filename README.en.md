@@ -39,6 +39,31 @@ Report: `~/projetos/output/muse-canais/<data>/muse.md` (and `muse.json`).
 - **Channel norm** = median speed of videos older than 6 h, with a floor of 0.5 per hour (a nearly inactive channel doesn’t inflate the result).
 - **Winner** = 2× the norm or more, between 6 h and 30 days old, with 50+ views.
 
+## How much it costs
+
+The guide and the kit are free, and the winners report comes out without paying anything. Only the new ideas require a subscription that includes Claude Code: check the price on the official site. The kit doesn't use a paid key; the ideas count against your plan's limit.
+
+- **🧠 AI:** Only with the --ideias option: Claude Code reads the winners' titles and numbers and proposes 8 new videos. It's one request per run, within your plan's limit.
+- **⚙️ Software, no AI:** The Python script reads the channels, calculates each video's view velocity, finds the winners, and saves the report. It doesn't use any AI.
+- **🔌 External service:** Only YouTube's pages and public feed, over the internet. It's free, with no login and no key.
+
+## What’s in the kit
+
+This kit helps you find out which recent videos on your YouTube channels are performing above the norm and repeat what works instead of guessing. Here’s what you get:
+
+**The main pieces**
+
+- **[Channel reader](muse.py)**: reads each channel's public feed and pulls the 15 most recent videos, with title, date, and view counts.
+- **[Winner detector](muse.py)**: compares each video with its own channel's norm and shows up to 15 that exceed 2 times that pace.
+- **[Idea generator](muse.py)**: asks Claude Code for 8 ideas based on the winners, with title, hook, reason, format, and channel.
+- **[Daily report](muse.py)**: saves the winners, each channel's best recent video, and the ideas, if you asked for them, in a dated text file.
+
+**What's included**
+
+- **[Channel list](canais.json)**: stores each channel's name, address, and public ID; it comes with INEMA's channels, and you swap in your own.
+- **[Instructions for your AI (in Portuguese)](SKILL.md)**: teaches Claude Code to run the program and show winners and ideas for you to choose from.
+- **[Daily schedule](systemd/)**: runs the analysis with ideas every day at 8 a.m. on a Linux computer; it comes turned off, and you turn it on if you want.
+
 ## The process, from start to finish
 
 🧠 session with Nei · ⚙️ script/timer · 🤖 `claude -p` (subscription)

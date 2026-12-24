@@ -116,7 +116,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -157,7 +157,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">En resumen</span>
+  <span class="kicker chip">Para qué sirve este kit</span>
   <p>muse-canais es un script en Python que analiza tus canales de YouTube y muestra qué videos recientes están rindiendo muy por encima de lo habitual en cada canal. Es útil para quienes publican mucho y quieren repetir lo que funciona en lugar de adivinar. Lee el feed público de cada canal (los 15 videos más recientes, con sus visualizaciones), sin iniciar sesión ni usar una clave, y compara la velocidad de cada video con la del video típico de ese canal. Los que superan 2 veces el valor habitual se convierten en «ganadores» y, si lo pides, en 8 nuevas ideas de video. Solo necesitas Python 3; las ideas usan Claude Code con tu suscripción.</p>
 </div></section><section id="video" data-gv-secao hidden><div class="wrap"><p style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--amb,var(--fill,#FACC15));margin:0 0 6px">Videos</p><h2>Mira el proyecto en video</h2>
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
@@ -195,6 +195,52 @@
     <div class="card"><h3>Valor habitual del canal</h3><p>La mediana de velocidad de los videos del canal con más de 6 horas, con un piso de 0,5 por hora: así, un canal casi inactivo no hace que cualquier video parezca un éxito.</p></div>
     <div class="card"><h3>Ganador</h3><p>2× el valor habitual o más (ajustable con <code>--limiar</code>), con entre 6 horas y 30 días de antigüedad y al menos 50 visualizaciones. El informe muestra hasta 15.</p></div>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Cuánto cuesta</span>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía y el kit son gratuitos, y el informe de ganadores se genera sin pagar nada. Solo las ideas nuevas requieren una suscripción que incluya Claude Code: consulta el precio en el sitio oficial. El kit no usa una clave de pago; las ideas consumen el límite de tu plan.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Solo con la opción --ideias: Claude Code lee los títulos y los números de los ganadores y propone 8 videos nuevos. Es una solicitud por ejecución, dentro del límite de tu plan.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p>El script en Python lee los canales, calcula la velocidad de cada video, encuentra los ganadores y guarda el informe. No consume IA.</p></div>
+<div class="cu-c"><h3>🔌 Servicio externo</h3><p>Solo las páginas y el feed público de YouTube, por internet. Es gratis, sin iniciar sesión y sin clave.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Escribir la lista de canales</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Leer los videos recientes en el feed público de YouTube</td><td data-l="Quién lo hace">🔌 feed de YouTube</td><td data-l="Qué gasta">gratis</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Calcular la velocidad y encontrar los ganadores</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Crear las ideas nuevas (opcional, con --ideias)</td><td data-l="Quién lo hace">🧠 Claude Code</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo predeterminado de tu Claude Code (el script no elige el modelo)</td></tr>
+<tr><td data-l="Etapa">Guardar el informe en tu equipo</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Elegir qué ideas se convierten en video</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">La programación diaria viene desactivada; si la activas, se ejecuta con --ideias y consume un poco del límite de tu plan los días en que haya ganadores.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">Qué incluye el kit</span>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a descubrir qué videos recientes de tus canales de YouTube están rindiendo por encima de lo habitual y a repetir lo que funciona, en lugar de adivinar. Para eso, recibes todo lo que está en la lista de abajo. Se ejecuta en tu computadora con Python 3, sin iniciar sesión en YouTube; solo las ideas necesitan Claude Code, con tu suscripción.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Las piezas principales</h3>
+<ul class="lista sim">
+<li><div><strong>Lector de canales</strong><span>lee el feed público de cada canal y trae los 15 videos más recientes, con título, fecha y visualizaciones.</span></div></li>
+<li><div><strong>Detector de ganadores</strong><span>compara cada video con lo habitual de su propio canal y muestra hasta 15 que superan 2 veces ese ritmo.</span></div></li>
+<li><div><strong>Generador de ideas</strong><span>le pide a Claude Code 8 ideas a partir de los ganadores, con título, gancho, motivo, formato y canal.</span></div></li>
+<li><div><strong>Informe del día</strong><span>guarda los ganadores, el mejor video reciente de cada canal y las ideas, si las pediste, en un texto con fecha.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que viene incluido</h3>
+<ul class="lista sim">
+<li><div><strong>Lista de canales</strong><span>guarda el nombre, la dirección y el código público de cada canal; viene con los de INEMA, y tú los cambias por los tuyos.</span></div></li>
+<li><div><strong>Instrucciones para tu IA (en portugués)</strong><span>le enseña a Claude Code a ejecutar el programa y a mostrarte ganadores e ideas para que elijas.</span></div></li>
+<li><div><strong>Programación diaria</strong><span>ejecuta el análisis con ideas todos los días a las 8 h en una computadora con Linux; viene desactivada, y tú la activas si quieres.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

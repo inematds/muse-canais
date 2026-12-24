@@ -39,6 +39,31 @@ Relatório: `~/projetos/output/muse-canais/<data>/muse.md` (e `muse.json`).
 - **Normal do canal** = mediana da velocidade dos vídeos com mais de 6 h, com piso de 0,5 por hora (canal quase parado não infla o resultado).
 - **Vencedor** = 2× o normal ou mais, entre 6 h e 30 dias de idade, com 50+ visualizações.
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e o relatório de vencedores sai sem pagar nada. Só as ideias novas pedem uma assinatura que inclua o Claude Code: confira o preço no site oficial. O kit não usa chave paga; as ideias gastam o limite do seu plano.
+
+- **🧠 IA:** Só com a opção --ideias: o Claude Code lê os títulos e números dos vencedores e propõe 8 vídeos novos. É um pedido por rodada, no limite do seu plano.
+- **⚙️ Programa, sem IA:** O script em Python lê os canais, calcula a velocidade de cada vídeo, acha os vencedores e grava o relatório. Não gasta IA.
+- **🔌 Serviço externo:** Só as páginas e o feed público do YouTube, pela internet. É grátis, sem login e sem chave.
+
+## O que vem no kit
+
+Este kit serve para você descobrir quais vídeos recentes dos seus canais do YouTube estão acima do normal e repetir o que funciona, em vez de adivinhar. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Leitor de canais](muse.py)**: lê o feed público de cada canal e traz os 15 vídeos mais recentes, com título, data e visualizações.
+- **[Detector de vencedores](muse.py)**: compara cada vídeo com o normal do próprio canal e mostra até 15 que passam de 2 vezes esse ritmo.
+- **[Gerador de ideias](muse.py)**: pede ao Claude Code 8 ideias a partir dos vencedores, com título, gancho, motivo, formato e canal.
+- **[Relatório do dia](muse.py)**: grava os vencedores, o melhor vídeo recente de cada canal e as ideias, se você pediu, num texto com data.
+
+**O que vem junto**
+
+- **[Lista de canais](canais.json)**: guarda nome, endereço e código público de cada canal; vem com os do INEMA, e você troca pelos seus.
+- **[Instruções para a sua IA](SKILL.md)**: ensina o Claude Code a rodar o programa e mostrar vencedores e ideias para você escolher.
+- **[Agendamento diário](systemd/)**: roda a análise com ideias todo dia às 8h em computador Linux; vem desligado, e você liga se quiser.
+
 ## O processo, do início ao fim
 
 🧠 sessão com o Nei · ⚙️ script/timer · 🤖 `claude -p` (assinatura)
